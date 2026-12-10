@@ -1,0 +1,69 @@
+:root {
+  --tausta: #1e6239;   /* taulun tummin vihreä */
+  --pinta: #2f754b;    /* painikkeet */
+  --reuna: #9bcdb0;    /* vaalea liitu, reunat */
+  --korostus: #6eaf89; /* Uusi peli -painikkeen reuna */
+  --teksti: #f4f4ec;   /* liidunvalkoinen */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--tausta);
+  color: var(--teksti);
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+}
+
+#hirsipuu {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: 250px;
+  margin: 1rem auto;
+}
+
+#sana {
+  font-size: 2rem;
+  letter-spacing: 0.2em;
+}
+
+#nappaimisto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+#nappaimisto button,
+#uusi-peli {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  font-size: 1rem;
+  background: var(--pinta);
+  color: var(--teksti);
+  border: 1px solid var(--reuna);
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+
+#nappaimisto button.kaytetty {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+#uusi-peli {
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--korostus);
+}
+
+#loppunakyma h2 {
+  margin-bottom: 0.3rem;
+}
