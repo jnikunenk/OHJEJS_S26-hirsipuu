@@ -1,9 +1,21 @@
 // Samulin grafiikka-js
 
 
+// Hirsipuun muuttuja
+
 const hirsipuu = document.getElementById("hirsipuu");
 
-// Koordinaatisto 200 x 200, skaalautuu näytön mukaan
+
+// Ajastimen muuttujat
+
+let sekunnit = 0;
+let ajastin = null;
+const aika = document.getElementById("aika");
+
+
+
+// Koordinaatisto 200 x 200
+
 hirsipuu.setAttribute("viewBox", "0 0 200 200");
 hirsipuu.setAttribute("stroke", "currentColor");
 hirsipuu.setAttribute("fill", "none");
@@ -61,5 +73,42 @@ export function piirraHirsipuu(virheet) {
         hirsipuu.innerHTML += '<path d="M122 56 L128 62 M128 56 L122 62 M132 56 L138 62 M138 56 L132 62" stroke-width="2" />';
     }
 }
+
+
+// AJASTIMEN KÄYNNISTYS
+
+export function kaynnistaAjastin () {
+
+   sekunnit = 0;
+   aika.textContent = "00:00";
+
+
+   
+   ajastin = setInterval(() => {
+
+    sekunnit += 1;
+
+    // muutetaan sekunnit muotoon MM:SS
+
+    const min = Math.floor(sekunnit / 60);
+    const sek = sekunnit % 60;
+
+    aika.textContent = String(min).padStart(2, "0") + ":" + String(sek).padStart(2, "0");
+
+   }, 1000);
+
+}
+
+
+// AJASTIMEN PYSÄYTYS
+
+export function pysaytaAjastin() {
+
+   clearInterval(ajastin);   
+   ajastin = null;           
+
+   return sekunnit;       
+}
+
 
 
