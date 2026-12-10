@@ -57,8 +57,8 @@ function aloitaPeli() {
     sana = valitseSana(sanasto);
     kaynnistaAjastin();
     
+    luoNappaimisto(kasitteleArvaus);
     piilotaLopputulos();
-    // TODO: nollaa näppäimistön merkitseKaytetty
     paivitaUi();
 }
 
@@ -84,7 +84,6 @@ function kasitteleArvaus(kirjain) {
 }
 
 lataaSanasto();
-luoNappaimisto(kasitteleArvaus);
 kuunteleNappaimistoa(kasitteleArvaus);
 
 document.getElementById("uusi-peli").addEventListener("click", aloitaPeli);
