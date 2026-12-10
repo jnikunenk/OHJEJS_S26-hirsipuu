@@ -1,5 +1,5 @@
 // Pelin tila
-let maxVirheet;
+let maxVirheet = 6;
 let kaytetytSanat = [];
 let arvaukset = [];
 let virheidenMaara = 0;
@@ -31,7 +31,9 @@ function valitseSana(sanasto) {
     }
 
     if (sanasto.length === 1) {
-        return sanasto[0];
+        const sana = sanasto[0];
+        sana.match(/[^a-zöäå]/gi)?.forEach(merkki => arvaukset.push(merkki.toLowerCase()));
+        return sana;
     }
 
     let sana;
@@ -49,11 +51,17 @@ function valitseSana(sanasto) {
         kaytetytSanat.splice(0, puoletSanastosta);
     }
 
+    sana.match(/[^a-zöäå]/gi)?.forEach(merkki => arvaukset.push(merkki.toLowerCase()));
+
     return sana;
 }
 
 // Tarkistaa, onko kirjain arvattu oikein
 function arvaa(kirjain, sana) {
+    if (typeof kirjain !== "string" || kirjain.length !== 1) {
+        return false;
+    }
+    
     kirjain = kirjain.toLowerCase();
 
     if (kirjain.length !== 1) {
@@ -61,7 +69,7 @@ function arvaa(kirjain, sana) {
     }
 
     // Ei hyväksytä samaa arvausta uudelleen
-    if (arvaukset.includes(kirjain)) {
+    if (arvaukset.includes(kirjain.toLowerCase())) {
         return false;
     }
 
@@ -70,10 +78,10 @@ function arvaa(kirjain, sana) {
         return false;
     }
 
-    arvaukset.push(kirjain);
+    arvaukset.push(kirjain.toLowerCase());
 
     // Tarkistetaan, löytyykö kirjain sanasta
-    if (!sana.includes(kirjain)) {
+    if (!sana.toLowerCase().includes(kirjain)) {
         virheidenMaara++;
     }
 
@@ -83,7 +91,7 @@ function arvaa(kirjain, sana) {
 // Palauttaa näytettävän sanan
 function naytettavaSana(sana) {
     return sana.split("")
-        .map(kirjain => arvaukset.includes(kirjain) ? kirjain : "_")
+        .map(kirjain => arvaukset.includes(kirjain.toLowerCase()) ? kirjain : "_")
         .join(" ");
 }
 
@@ -94,7 +102,7 @@ function virheet() {
 
 // Tarkistaa, onko peli voitettu
 function onVoitto(sana) {
-    return sana.split("").every(kirjain => arvaukset.includes(kirjain));
+    return sana.split("").every(kirjain => arvaukset.includes(kirjain.toLowerCase()));
 }
 
 // Tarkistaa, onko peli hävitty
