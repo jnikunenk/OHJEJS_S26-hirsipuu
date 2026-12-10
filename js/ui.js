@@ -16,3 +16,23 @@ export function luoNappaimisto(kasittelija) {
     painikeAlue.append(painike);
   }
 }
+
+// US-007: merkitsee arvatun kirjaimen painikkeen käytetyksi.
+export function merkitseKaytetty(kirjain) {
+  const painike = document.querySelector(`#nappaimisto button[data-kirjain="${kirjain}"]`);
+  if (painike) {
+    painike.disabled = true;
+    painike.classList.add('kaytetty');
+  }
+}
+
+// US-014: tietokoneen näppäimistöllä arvaaminen.
+// kasittelija = sama funktio, jonka app.js antaa luoNappaimisto-funktiolle.
+export function kuunteleNappaimistoa(kasittelija) {
+  document.addEventListener('keydown', tapahtuma => {
+    const merkki = tapahtuma.key.toLowerCase();
+    if (aakkoset.includes(merkki)) {
+      kasittelija(merkki);
+    }
+  });
+}
