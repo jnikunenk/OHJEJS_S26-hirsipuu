@@ -52,3 +52,16 @@ export function paivitaVirheet(maara, maksimi) {
 export function paivitaVaarat(kirjaimet) {
   document.querySelector('#vaarat').textContent = kirjaimet.join(', ').toUpperCase();
 }
+
+// US-008 / US-009: näyttää pelin lopputuloksen ja oikean sanan.
+// voitto = true tai false, sana = arvattava sana
+export function naytaLopputulos(voitto, sana) {
+  document.querySelector('#lopputulos').textContent = voitto ? 'Voitit!' : 'Hävisit';
+  document.querySelector('#oikea-sana').textContent = sana.toUpperCase();
+  document.querySelector('#loppunakyma').hidden = false;
+}
+
+// Piilottaa lopputuloksen, kun aloitetaan uusi peli.
+export function piilotaLopputulos() {
+  document.querySelector('#loppunakyma').hidden = true;
+}
