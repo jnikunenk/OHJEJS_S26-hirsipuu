@@ -1,13 +1,29 @@
 import {
+    arvaa,
+    naytettavaSana,
     nollaaPelinTila,
+    onVoitto,
+    onHavio,
     valitseSana,
+    virheet,
+    haeVirheidenEnimmaismaara,
 } from './peli.js';
 
 import {
+    luoNappaimisto,
+    kuunteleNappaimistoa,
+    merkitseKaytetty,
+    paivitaSana,
+    paivitaVirheet,
+    paivitaVaarat,
+    naytaLopputulos,
+    piilotaLopputulos,
+} from './ui.js';
+
+import {
+    piirraHirsipuu,
     kaynnistaAjastin,
     pysaytaAjastin,
-    // Samulin lisäämä funktio:
-    piirraHirsipuu,
 } from './grafiikka.js';
 
 let sanasto;
@@ -28,11 +44,22 @@ async function lataaSanasto() {
     }
 }
 
+function paivitaUi() {
+    paivitaSana(naytettavaSana(sana));
+    paivitaVirheet(virheet(), haeVirheidenEnimmaismaara());
+    //paivitaVaarat(); // TODO: muista väärät arvaukset
+    piirraHirsipuu(virheet());
+}
+
 function aloitaPeli() {
     nollaaPelinTila();
+
     sana = valitseSana(sanasto);
     kaynnistaAjastin();
-    piirraHirsipuu(0);
+    
+    piilotaLopputulos();
+    // TODO: nollaa näppäimistön merkitseKaytetty
+    paivitaUi();
 }
 
 function lopetaPeli() {
@@ -40,9 +67,24 @@ function lopetaPeli() {
 }
 
 function kasitteleArvaus(kirjain) {
+    if (!arvaa(kirjain, sana)) {
+        return; // Arvausta ei hyväksytty
+    }
 
+    merkitseKaytetty(kirjain);
+    paivitaUi();
+
+    if (onVoitto(sana)) {
+        lopetaPeli();
+        naytaLopputulos(true, sana);
+    } else if (onHavio()) {
+        lopetaPeli();
+        naytaLopputulos(false, sana);
+    }
 }
 
 lataaSanasto();
+luoNappaimisto(kasitteleArvaus);
+kuunteleNappaimistoa(kasitteleArvaus);
 
 document.getElementById("uusi-peli").addEventListener("click", aloitaPeli);
