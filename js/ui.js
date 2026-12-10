@@ -36,3 +36,19 @@ export function kuunteleNappaimistoa(kasittelija) {
     }
   });
 }
+
+// US-003: näyttää arvattavan sanan, esim. "k _ s _ a".
+// teksti tulee peli.js:n naytettavaSana-funktiolta app.js:n kautta.
+export function paivitaSana(teksti) {
+  document.querySelector('#sana').textContent = teksti;
+}
+
+// Näyttää virheet muodossa "3/6".
+export function paivitaVirheet(maara, maksimi) {
+  document.querySelector('#virheet').textContent = `${maara}/${maksimi}`;
+}
+
+// Näyttää väärin arvatut kirjaimet, esim. "R, T, E".
+export function paivitaVaarat(kirjaimet) {
+  document.querySelector('#vaarat').textContent = kirjaimet.join(', ').toUpperCase();
+}
