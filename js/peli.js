@@ -1,6 +1,7 @@
 const MAX_VIRHEET = 6;
 
 // Pelin tila
+let kaytetytSanat = [];
 let arvaukset = [];
 let virheidenMaara = 0;
 
@@ -10,11 +11,24 @@ function valitseSana(sanasto) {
         throw new Error("Yhtään pelisanaa ei löytynyt.");        
     }
 
-    const indeksi = Math.floor(Math.random() * sanasto.length);
-    const sana = sanasto[indeksi];
+    if (sanasto.length === 1) {
+        return sanasto[0];
+    }
 
-    // Poistetaan käytetty sana sanastosta
-    sanasto.splice(indeksi, 1);
+    let sana;
+
+    do {
+        sana = sanasto[Math.floor(Math.random() * sanasto.length)];
+    }
+    while (kaytetytSanat.includes(sana))
+    
+    kaytetytSanat.push(sana);
+
+    if (kaytetytSanat.length === sanasto.length) {
+        // Poistetaan suunnilleen ensimmäinen puolikas sanoista, joita on käytetty jo kauan sitten
+        const puoletSanastosta = Math.floor(kaytetytSanat.length / 2);
+        kaytetytSanat.splice(0, puoletSanastosta);
+    }
 
     return sana;
 }
