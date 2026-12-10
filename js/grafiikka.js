@@ -79,6 +79,7 @@ export function piirraHirsipuu(virheet) {
 
 export function kaynnistaAjastin () {
 
+   clearInterval(ajastin);   // pysäytetään vanha ajastin, jos sellainen on käynnissä
    sekunnit = 0;
    aika.textContent = "00:00";
 
