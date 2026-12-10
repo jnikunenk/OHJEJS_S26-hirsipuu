@@ -6,6 +6,8 @@ import {
 import {
     kaynnistaAjastin,
     pysaytaAjastin,
+    // Samulin lisäämä funktio:
+    piirraHirsipuu,
 } from './grafiikka.js';
 
 let sanasto;
@@ -30,6 +32,7 @@ function aloitaPeli() {
     nollaaPelinTila();
     sana = valitseSana(sanasto);
     kaynnistaAjastin();
+    piirraHirsipuu(0);
 }
 
 function lopetaPeli() {
