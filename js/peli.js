@@ -68,3 +68,5 @@ function onVoitto(sana) {
 function onHavio() {
     return virheidenMaara >= MAX_VIRHEET;
 }
+
+export { arvaa, naytettavaSana, onHavio, onVoitto, valitseSana, virheet };
