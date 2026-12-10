@@ -1,9 +1,25 @@
-const MAX_VIRHEET = 6;
-
 // Pelin tila
+let maxVirheet;
 let kaytetytSanat = [];
 let arvaukset = [];
 let virheidenMaara = 0;
+
+function haeVirheidenEnimmaismaara() {
+    return maxVirheet;
+}
+
+function asetaVirheidenEnimmaismaara(maara) {
+    if (!Number.isInteger(maara) || maara < 1) {
+        throw new Error("Virheiden enimmäismäärän pitää olla positiivinen kokonaisluku.");
+    }
+    
+    maxVirheet = maara;
+}
+
+function nollaaPelinTila() {
+    arvaukset = [];
+    virheidenMaara = 0;
+}
 
 // Valitsee sanan satunnaisesti sanastosta
 function valitseSana(sanasto) {
@@ -37,7 +53,7 @@ function valitseSana(sanasto) {
 function arvaa(kirjain, sana) {
     kirjain = kirjain.toLowerCase();
 
-    if (kirjain.length > 1) {
+    if (kirjain.length !== 1) {
         return false;
     }
 
@@ -80,7 +96,17 @@ function onVoitto(sana) {
 
 // Tarkistaa, onko peli hävitty
 function onHavio() {
-    return virheidenMaara >= MAX_VIRHEET;
+    return virheidenMaara >= maxVirheet;
 }
 
-export { arvaa, naytettavaSana, onHavio, onVoitto, valitseSana, virheet };
+export {
+    arvaa,
+    asetaVirheidenEnimmaismaara,
+    haeVirheidenEnimmaismaara,
+    naytettavaSana,
+    nollaaPelinTila,
+    onHavio,
+    onVoitto,
+    valitseSana,
+    virheet,
+};
