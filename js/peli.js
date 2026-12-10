@@ -4,10 +4,12 @@ let kaytetytSanat = [];
 let arvaukset = [];
 let virheidenMaara = 0;
 
+// Palauttaa maxVirheet-arvon
 function haeVirheidenEnimmaismaara() {
     return maxVirheet;
 }
 
+// Asettaa maxVirheet-arvon
 function asetaVirheidenEnimmaismaara(maara) {
     if (!Number.isInteger(maara) || maara < 1) {
         throw new Error("Virheiden enimmäismäärän pitää olla positiivinen kokonaisluku.");
@@ -16,6 +18,7 @@ function asetaVirheidenEnimmaismaara(maara) {
     maxVirheet = maara;
 }
 
+// Nollaa pelin tilan
 function nollaaPelinTila() {
     arvaukset = [];
     virheidenMaara = 0;
