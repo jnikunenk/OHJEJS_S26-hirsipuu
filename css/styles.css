@@ -1,3 +1,9 @@
+@font-face {
+  font-family: 'Cabin Sketch';
+  src: url('../fonts/CabinSketch-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
 :root {
   --tausta: #1e6239;   /* taulun tummin vihreä */
   --pinta: #2f754b;    /* painikkeet */
@@ -29,7 +35,8 @@ main {
 }
 
 #sana {
-  font-size: 2rem;
+  font-family: 'Cabin Sketch', Arial, sans-serif;
+  font-size: 2.5rem;
   letter-spacing: 0.2em;
 }
 
