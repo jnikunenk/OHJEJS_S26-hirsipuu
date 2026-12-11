@@ -53,3 +53,41 @@ export function laskeKoonti() {
 
    return { voitot: voitot, haviot: haviot };
 }
+
+
+// NÄYTÄ TULOKSET
+// Näyttää koonnin ja listan peleistä tulosnäkymässä
+
+export function naytaTulokset() {
+
+
+    const koonti = laskeKoonti();
+
+    document.getElementById("koonti").textContent = "Voitot: " + koonti.voitot + ", Häviöt: " + koonti.haviot;
+
+    // Lista: yksi <li> jokaisesta pelistä
+
+    const lista = document.getElementById("tuloslista");
+    lista.innerHTML = "";  
+
+    for (const tulos of haeTulokset()) {
+
+        // sekunnit muotoon MM:SS
+
+        const min = Math.floor(tulos.aika / 60);
+        const sek = tulos.aika % 60;
+        const aika = String(min).padStart(2, "0") + ":" + String(sek).padStart(2, "0");
+
+        const rivi = document.createElement("li");
+        rivi.textContent = tulos.sana.toUpperCase() + " " + aika + " - " + (tulos.voitto ? "voitto" : "häviö") + " (" + tulos.nimimerkki + ")";
+        lista.append(rivi);
+    }
+
+    // 3. Tulosnäkymä näkyviin
+
+    document.getElementById("tulosnakyma").hidden = false;
+}
+
+// Tulokset-nappi näyttää tulosnäkymän
+
+document.getElementById("nayta-tulokset").addEventListener("click", naytaTulokset);
