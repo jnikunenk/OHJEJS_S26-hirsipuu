@@ -99,6 +99,34 @@ export function naytaTulokset() {
     document.getElementById("tulosnakyma").hidden = false;
 }
 
+
+// VIE JSON
+// Lataa tulokset tiedostona tulokset.json
+
+export function vieJson() {
+
+   // 1. tulokset JSON-tekstiksi (null, 2 = siisti muotoilu, kenttä per rivi)
+
+   const teksti = JSON.stringify(haeTulokset(), null, 2);
+
+   // 2. tekstistä tiedosto selaimen muistiin
+
+   const tiedosto = new Blob([teksti], { type: "application/json" });
+
+   // 3. näkymätön linkki, joka lataa tiedoston
+
+   const linkki = document.createElement("a");
+   linkki.href = URL.createObjectURL(tiedosto);
+   linkki.download = "tulokset.json";
+   linkki.click();
+
+}
+
+
 // Tulokset-nappi näyttää tulosnäkymän
 
 document.getElementById("nayta-tulokset").addEventListener("click", naytaTulokset);
+
+// Vie JSON -nappi lataa tulokset tiedostona
+
+document.getElementById("vie-json").addEventListener("click", vieJson);
