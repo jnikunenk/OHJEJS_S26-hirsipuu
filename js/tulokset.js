@@ -26,10 +26,21 @@ export function haeTulokset() {
 
 export function tallennaTulos(tulos) {
 
-   const tulokset = haeTulokset();   
-   tulokset.push(tulos);            
+   tulos.tallennettu = Date.now();   // aikaleima, josta tuplat tunnistetaan tuonnissa
 
-   localStorage.setItem(AVAIN, JSON.stringify(tulokset));   
+   const tulokset = haeTulokset();
+   tulokset.push(tulos);
+
+   tallennaKaikki(tulokset);
+}
+
+
+// TALLENNA KAIKKI
+// Tallentaa koko tuloslistan kerralla (Olenan tuonti käyttää tätä)
+
+export function tallennaKaikki(tulokset) {
+
+   localStorage.setItem(AVAIN, JSON.stringify(tulokset));
 }
 
 
