@@ -62,8 +62,19 @@ function aloitaPeli() {
     paivitaUi();
 }
 
+// Samulin lisäämä tallennaTulos-kutsu olemassa olevaan lopetaPeli-funktioon
+
+import { tallennaTulos } from './tulokset.js';
+
 function lopetaPeli() {
-    pysaytaAjastin();
+    const aika = pysaytaAjastin();
+    tallennaTulos({
+        nimimerkki: document.getElementById("nimimerkki").value,
+        sana: sana,
+        voitto: onVoitto(sana),
+        virheet: virheet(),
+        aika: aika,
+    });
 }
 
 function kasitteleArvaus(kirjain) {
