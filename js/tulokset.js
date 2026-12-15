@@ -118,11 +118,13 @@ function muotoileAika(sekunnit) {
 
 
 // PELAAJAN TEKSTI
-// Pelaajan rivi, esim. "Samuli – voitot: 3, häviöt: 1"
+// Pelaajan rivi, esim. "Samuli – voitot: 3, häviöt: 1, erotus: 2"
 
 function pelaajanTeksti(pelaaja) {
 
-   return pelaaja.nimimerkki + " – voitot: " + pelaaja.voitot + ", häviöt: " + pelaaja.haviot;
+   const erotus = pelaaja.voitot - pelaaja.haviot;
+
+   return pelaaja.nimimerkki + " – voitot: " + pelaaja.voitot + ", häviöt: " + pelaaja.haviot + ", erotus: " + erotus;
 }
 
 
