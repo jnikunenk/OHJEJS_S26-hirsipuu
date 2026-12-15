@@ -68,37 +68,113 @@ export function laskeKoonti() {
 }
 
 
+// RYHMITTELE PELAAJAT
+// Kokoaa pelit nimimerkeittäin ja järjestää pelaajat paremmuusjärjestykseen
+// Palauttaa taulukon: [{ nimimerkki, voitot, haviot, pelit }, ...]
+
+export function ryhmittelePelaajat() {
+
+   const pelaajat = [];
+
+   for (const tulos of haeTulokset()) {
+
+      // tyhjä nimimerkki näytetään nimellä "Nimetön"
+      const nimimerkki = (tulos.nimimerkki || "").trim() || "Nimetön";
+
+      // etsitään pelaaja listasta, tai lisätään uusi jos häntä ei vielä ole
+      let pelaaja = pelaajat.find(p => p.nimimerkki === nimimerkki);
+
+      if (!pelaaja) {
+         pelaaja = { nimimerkki: nimimerkki, voitot: 0, haviot: 0, pelit: [] };
+         pelaajat.push(pelaaja);
+      }
+
+      if (tulos.voitto) {
+         pelaaja.voitot++;
+      } else {
+         pelaaja.haviot++;
+      }
+
+      pelaaja.pelit.push(tulos);
+   }
+
+   // eniten voittoja ensin, tasatilanteessa vähemmän häviöitä ensin
+   pelaajat.sort((a, b) => b.voitot - a.voitot || a.haviot - b.haviot);
+
+   return pelaajat;
+}
+
+
+// MUOTOILE AIKA
+// Muuttaa sekunnit muotoon MM:SS
+
+function muotoileAika(sekunnit) {
+
+   const min = Math.floor(sekunnit / 60);
+   const sek = sekunnit % 60;
+
+   return String(min).padStart(2, "0") + ":" + String(sek).padStart(2, "0");
+}
+
+
+// PELAAJAN TEKSTI
+// Pelaajan rivi, esim. "Samuli – voitot: 3, häviöt: 1"
+
+function pelaajanTeksti(pelaaja) {
+
+   return pelaaja.nimimerkki + " – voitot: " + pelaaja.voitot + ", häviöt: " + pelaaja.haviot;
+}
+
+
 // NÄYTÄ TULOKSET
-// Näyttää koonnin ja listan peleistä tulosnäkymässä
+// Näyttää koonnin, top 5 -listan ja jokaisen pelaajan pelit tulosnäkymässä
 
 export function naytaTulokset() {
 
+   const koonti = laskeKoonti();
+   const pelaajat = ryhmittelePelaajat();
 
-    const koonti = laskeKoonti();
+   // 1. Kaikkien pelien koonti
 
-    document.getElementById("koonti").textContent = "Voitot: " + koonti.voitot + ", Häviöt: " + koonti.haviot;
+   document.getElementById("koonti").textContent = "Kaikki pelit – voitot: " + koonti.voitot + ", häviöt: " + koonti.haviot;
 
-    // Lista: yksi <li> jokaisesta pelistä
+   // 2. Top 5: viisi ensimmäistä pelaajaa, yksi <li> jokaisesta
 
-    const lista = document.getElementById("tuloslista");
-    lista.innerHTML = "";  
+   const top5 = document.getElementById("top5");
+   top5.innerHTML = "";
 
-    for (const tulos of haeTulokset()) {
+   for (const pelaaja of pelaajat.slice(0, 5)) {
+      const rivi = document.createElement("li");
+      rivi.textContent = pelaajanTeksti(pelaaja);
+      top5.append(rivi);
+   }
 
-        // sekunnit muotoon MM:SS
+   // 3. Pelaajat: jokaisesta avattava <details>, jonka sisällä on lista peleistä
 
-        const min = Math.floor(tulos.aika / 60);
-        const sek = tulos.aika % 60;
-        const aika = String(min).padStart(2, "0") + ":" + String(sek).padStart(2, "0");
+   const pelaajalista = document.getElementById("pelaajat");
+   pelaajalista.innerHTML = "";
 
-        const rivi = document.createElement("li");
-        rivi.textContent = tulos.sana.toUpperCase() + " " + aika + " - " + (tulos.voitto ? "voitto" : "häviö") + " (" + tulos.nimimerkki + ")";
-        lista.append(rivi);
-    }
+   for (const pelaaja of pelaajat) {
 
-    // 3. Tulosnäkymä näkyviin
+      const otsikko = document.createElement("summary");
+      otsikko.textContent = pelaajanTeksti(pelaaja);
 
-    document.getElementById("tulosnakyma").hidden = false;
+      const pelilista = document.createElement("ul");
+
+      for (const peli of pelaaja.pelit) {
+         const rivi = document.createElement("li");
+         rivi.textContent = peli.sana.toUpperCase() + " – " + (peli.voitto ? "voitto" : "häviö") + ", aika " + muotoileAika(peli.aika) + ", virheitä " + peli.virheet;
+         pelilista.append(rivi);
+      }
+
+      const laatikko = document.createElement("details");
+      laatikko.append(otsikko, pelilista);
+      pelaajalista.append(laatikko);
+   }
+
+   // 4. Tulosnäkymä näkyviin
+
+   document.getElementById("tulosnakyma").hidden = false;
 }
 
 

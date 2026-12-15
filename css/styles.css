@@ -74,3 +74,23 @@ main {
 #loppunakyma h2 {
   margin-bottom: 0.3rem;
 }
+
+/* Tulosnäkymä */
+
+#top5,
+#pelaajat {
+  max-width: 25rem;
+  margin: 0 auto 1rem;
+  text-align: left;
+}
+
+#pelaajat details {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--reuna);
+  border-radius: 0.3rem;
+}
+
+#pelaajat summary {
+  cursor: pointer;
+}
