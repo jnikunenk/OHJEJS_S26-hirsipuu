@@ -48,10 +48,10 @@ main {
   margin: 1rem 0;
 }
 
-#nappaimisto button,
-#uusi-peli {
+button {
   min-width: 2.5rem;
   min-height: 2.5rem;
+  font-family: inherit;
   font-size: 1rem;
   background: var(--pinta);
   color: var(--teksti);
@@ -66,8 +66,14 @@ main {
   cursor: default;
 }
 
-#uusi-peli {
+#uusi-peli,
+#nayta-tulokset,
+#vie-json,
+#tuo-json {
   padding: 0.5rem 1rem;
+}
+
+#uusi-peli {
   border: 2px solid var(--korostus);
 }
 
