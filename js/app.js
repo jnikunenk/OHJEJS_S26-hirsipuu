@@ -96,5 +96,6 @@ function kasitteleArvaus(kirjain) {
 
 lataaSanasto();
 kuunteleNappaimistoa(kasitteleArvaus);
+piirraHirsipuu(0); // aloitusnäkymässä tyhjä hirsipuu
 
 document.getElementById("uusi-peli").addEventListener("click", aloitaPeli);
