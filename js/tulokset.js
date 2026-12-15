@@ -1,5 +1,7 @@
 // Samulin tulokset-js
 
+// Olena
+import { avaaTiedostonvalitsin } from './tuonti.js';
 
 // Avain, jolla tulokset tallennetaan localStorageen
 
@@ -130,3 +132,6 @@ document.getElementById("nayta-tulokset").addEventListener("click", naytaTulokse
 // Vie JSON -nappi lataa tulokset tiedostona
 
 document.getElementById("vie-json").addEventListener("click", vieJson);
+
+// Olena : Tuo JSON -nappi käynnistää tiedoston valinnan
+document.getElementById("tuo-json").addEventListener("click", avaaTiedostonvalitsin);
