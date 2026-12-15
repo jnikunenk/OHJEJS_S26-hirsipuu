@@ -96,6 +96,10 @@ button {
   margin-bottom: 0.3rem;
 }
 
+p:has(#vaarat:empty) {
+  visibility: hidden;
+}
+
 :focus-visible {
   outline: 3px solid var(--teksti);
   outline-offset: 2px;
