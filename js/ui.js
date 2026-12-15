@@ -1,4 +1,4 @@
- // ui.js – käyttöliittymä (Robert)
+// ui.js – käyttöliittymä (Robert)
 
 const aakkoset = 'abcdefghijklmnopqrstuvwxyzåäö';
 
@@ -30,6 +30,7 @@ export function merkitseKaytetty(kirjain) {
 // kasittelija = sama funktio, jonka app.js antaa luoNappaimisto-funktiolle.
 export function kuunteleNappaimistoa(kasittelija) {
   document.addEventListener('keydown', tapahtuma => {
+    if (tapahtuma.target.tagName === 'INPUT') return; // kirjoitus tekstikenttään ei ole arvaus
     const merkki = tapahtuma.key.toLowerCase();
     if (aakkoset.includes(merkki)) {
       kasittelija(merkki);
