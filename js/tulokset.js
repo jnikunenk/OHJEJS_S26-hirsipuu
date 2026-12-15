@@ -98,8 +98,8 @@ export function ryhmittelePelaajat() {
       pelaaja.pelit.push(tulos);
    }
 
-   // eniten voittoja ensin, tasatilanteessa vähemmän häviöitä ensin
-   pelaajat.sort((a, b) => b.voitot - a.voitot || a.haviot - b.haviot);
+   // paras erotus (voitot - häviöt) ensin, tasatilanteessa enemmän voittoja ensin
+   pelaajat.sort((a, b) => (b.voitot - b.haviot) - (a.voitot - a.haviot) || b.voitot - a.voitot);
 
    return pelaajat;
 }
