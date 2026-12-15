@@ -77,8 +77,28 @@ button {
   border: 2px solid var(--korostus);
 }
 
+#nimimerkki {
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  background: var(--tausta);
+  color: var(--teksti);
+  border: 1px solid var(--reuna);
+  border-radius: 0.3rem;
+}
+
+#nimimerkki::placeholder {
+  color: var(--teksti);
+  opacity: 0.8;
+}
+
 #loppunakyma h2 {
   margin-bottom: 0.3rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teksti);
+  outline-offset: 2px;
 }
 
 /* Tulosnäkymä */
