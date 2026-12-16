@@ -21,3 +21,21 @@ Testitapaukset tehtävänannon testaussuunnitelmasta (T-001–T-014). Tulos-sara
 | T-013 | Pelaaja voittaa | Ajanotto pysähtyy. | US-031 | | |
 | T-014 | Pelaaja häviää | Ajanotto pysähtyy. | US-031 | | |
 | T-015 | Peli alkaa | Sana näkyy alaviivoina, ja alaviivoja on yhtä monta kuin sanassa on kirjaimia. | US-003 | OK | Robert 15.12. |
+
+## Tulokset ja hirsipuugrafiikka
+
+Testitapaukset tehtävänannon testaussuunnitelmasta (T-016–T-019, T-021, T-025 ja T-026). T-028 on tehtävänannon T-015, jonka numero oli jo käytössä. T-029–T-031 on lisätty itse.
+
+| Testi | Testattava tilanne | Odotettu tulos | Tarina | Tulos | Testaaja / pvm |
+|---|---|---|---|---|---|
+| T-016 | Kahdella pelaajalla on sama virhemäärä | Nopeampi sijoittuu korkeammalle. | US-034 | | |
+| T-017 | Pelaajilla on sama virhemäärä ja aika | Jaettu sijoitus käsitellään sovitusti. | US-033, US-034 | | |
+| T-018 | Nimimerkki on tyhjä | Tulosta ei tallenneta. | US-032 | | |
+| T-019 | Tuloksia ei ole vielä tallennettu | Näytetään tyhjä lista. | US-048 | | |
+| T-021 | Sivu ladataan uudelleen | Tallennetut tulokset säilyvät. | US-032 | | |
+| T-025 | Pelaaja yrittää tallentaa saman pelin kahdesti | Päällekkäinen tallennus estetään. | US-040 | | |
+| T-026 | Viedään tulokset JSON-tiedostoon | Tiedosto sisältää tallennetut tulokset. | US-032 | | |
+| T-028 | Tulokset sisältävät eri virhemääriä | Vähiten virheitä tehnyt on ensimmäisenä. | US-033 | | |
+| T-029 | Tuloksia on yli kymmenen | Tulostaulukossa näytetään kymmenen parasta tulosta. | US-036 | | |
+| T-030 | Arvataan väärä kirjain | Hirsipuuhun piirtyy uusi osa, ja kuudennella virheellä hahmo on valmis. | US-012 | | |
+| T-031 | Avataan tulosnäkymä ja klikataan nimimerkkiä | Pelaajan aikaisemmat pelit näkyvät listana. | US-048 | | |
