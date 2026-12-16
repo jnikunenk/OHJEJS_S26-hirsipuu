@@ -91,6 +91,7 @@ export function ryhmittelePelaajat() {
    for (const tulos of haeTulokset()) {
 
       // etsitään pelaaja listasta, tai lisätään uusi jos häntä ei vielä ole
+
       let pelaaja = pelaajat.find(p => p.nimimerkki === tulos.nimimerkki);
 
       if (!pelaaja) {
@@ -108,6 +109,7 @@ export function ryhmittelePelaajat() {
    }
 
    // paras erotus (voitot - häviöt) ensin, tasatilanteessa enemmän voittoja ensin
+
    pelaajat.sort((a, b) => (b.voitot - b.haviot) - (a.voitot - a.haviot) || b.voitot - a.voitot);
 
    return pelaajat;
@@ -221,4 +223,11 @@ document.getElementById("nayta-tulokset").addEventListener("click", naytaTulokse
 document.getElementById("vie-json").addEventListener("click", vieJson);
 
 // Olena : Tuo JSON -nappi käynnistää tiedoston valinnan
+
 document.getElementById("tuo-json").addEventListener("click", avaaTiedostonvalitsin);
+
+// Uusi peli -nappi piilottaa tulosnäkymän
+
+document.getElementById("uusi-peli").addEventListener("click", () => {
+   document.getElementById("tulosnakyma").hidden = true;
+});
