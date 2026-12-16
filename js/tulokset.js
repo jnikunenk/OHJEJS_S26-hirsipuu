@@ -50,6 +50,11 @@ export function tallennaTulos(tulos) {
 export function tallennaKaikki(tulokset) {
 
    localStorage.setItem(AVAIN, JSON.stringify(tulokset));
+
+   // jos tulosnäkymä on auki, päivitetään se heti (uusi peli tai tuonti)
+   if (!document.getElementById("tulosnakyma").hidden) {
+      naytaTulokset();
+   }
 }
 
 
