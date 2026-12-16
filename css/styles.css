@@ -107,11 +107,23 @@ p:has(#vaarat:empty) {
 
 /* Tulosnäkymä */
 
-#top5,
+#tulostaulukko,
 #pelaajat {
   max-width: 25rem;
   margin: 0 auto 1rem;
   text-align: left;
+}
+
+#tulostaulukko {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#tulostaulukko th,
+#tulostaulukko td {
+  padding: 0.3rem;
+  border-bottom: 1px solid var(--reuna);
+  overflow-wrap: anywhere;
 }
 
 #pelaajat details {

@@ -35,6 +35,13 @@ export function haeTulokset() {
 
 export function tallennaTulos(tulos) {
 
+   tulos.nimimerkki = tulos.nimimerkki.trim();
+
+   // ilman nimimerkkiä tulosta ei tallenneta
+   if (tulos.nimimerkki === "") {
+      return;
+   }
+
    tulos.tallennettu = Date.now();   // aikaleima, josta tuplat tunnistetaan tuonnissa
 
    const tulokset = haeTulokset();
@@ -77,6 +84,19 @@ export function laskeKoonti() {
    }
 
    return { voitot: voitot, haviot: haviot };
+}
+
+
+// PARHAAT PELIT
+// Palauttaa kymmenen parasta voitettua peliä: vähiten virheitä ensin, samoilla virheillä nopeampi ensin
+
+export function parhaatPelit() {
+
+   const voitot = haeTulokset().filter(tulos => tulos.voitto);
+
+   voitot.sort((a, b) => a.virheet - b.virheet || a.aika - b.aika);
+
+   return voitot.slice(0, 10);
 }
 
 
@@ -140,7 +160,7 @@ function pelaajanTeksti(pelaaja) {
 
 
 // NÄYTÄ TULOKSET
-// Näyttää koonnin, top 5 -listan ja jokaisen pelaajan pelit tulosnäkymässä
+// Näyttää koonnin, top 10 -taulukon ja jokaisen pelaajan pelit tulosnäkymässä
 
 export function naytaTulokset() {
 
@@ -151,15 +171,33 @@ export function naytaTulokset() {
 
    document.getElementById("koonti").textContent = "Kaikki pelit – voitot: " + koonti.voitot + ", häviöt: " + koonti.haviot;
 
-   // 2. Top 5: viisi ensimmäistä pelaajaa, yksi <li> jokaisesta
+   // 2. Top 10: yksi taulukon rivi jokaisesta pelistä
 
-   const top5 = document.getElementById("top5");
-   top5.innerHTML = "";
+   const top10 = document.getElementById("top10");
+   top10.innerHTML = "";
 
-   for (const pelaaja of pelaajat.slice(0, 5)) {
-      const rivi = document.createElement("li");
-      rivi.textContent = pelaajanTeksti(pelaaja);
-      top5.append(rivi);
+   const parhaat = parhaatPelit();
+   let sija = 1;
+
+   for (let i = 0; i < parhaat.length; i++) {
+
+      const peli = parhaat[i];
+      const edellinen = parhaat[i - 1];
+
+      // jaettu sija: jos virheet ja aika ovat samat kuin edellisellä, sija ei muutu
+      if (edellinen && (peli.virheet !== edellinen.virheet || peli.aika !== edellinen.aika)) {
+         sija = i + 1;
+      }
+
+      const rivi = document.createElement("tr");
+
+      for (const teksti of [sija, peli.nimimerkki, peli.virheet, muotoileAika(peli.aika)]) {
+         const solu = document.createElement("td");
+         solu.textContent = teksti;
+         rivi.append(solu);
+      }
+
+      top10.append(rivi);
    }
 
    // 3. Pelaajat: jokaisesta avattava <details>, jonka sisällä on lista peleistä

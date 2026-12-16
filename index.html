@@ -32,6 +32,8 @@
 
         <input id="nimimerkki" placeholder="Nimimerkki">
 
+        <p>Ilman nimimerkkiä tulosta ei tallenneta.</p>
+
         <button id="uusi-peli">Uusi peli</button>
 
         <!-- Samulin lisäämä tulosnäkymä -->
@@ -42,8 +44,18 @@
             <h2>Tulokset</h2>
             <p id="koonti"></p>
 
-            <h3>Top 5</h3>
-            <ol id="top5"></ol>
+            <h3>Top 10</h3>
+            <table id="tulostaulukko">
+                <thead>
+                    <tr>
+                        <th>Sija</th>
+                        <th>Pelaaja</th>
+                        <th>Virheet</th>
+                        <th>Aika</th>
+                    </tr>
+                </thead>
+                <tbody id="top10"></tbody>
+            </table>
 
             <h3>Pelaajat ja pelit</h3>
             <div id="pelaajat"></div>
