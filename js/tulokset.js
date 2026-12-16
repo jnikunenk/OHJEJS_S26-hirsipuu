@@ -19,7 +19,14 @@ export function haeTulokset() {
       return [];
    }
 
-   return JSON.parse(teksti);
+   const tulokset = JSON.parse(teksti);
+
+   // tyhjä nimimerkki korvataan nimellä "Nimetön", jotta myös tuonti hyväksyy tuloksen
+   for (const tulos of tulokset) {
+      tulos.nimimerkki = (tulos.nimimerkki || "").trim() || "Nimetön";
+   }
+
+   return tulokset;
 }
 
 
@@ -78,14 +85,11 @@ export function ryhmittelePelaajat() {
 
    for (const tulos of haeTulokset()) {
 
-      // tyhjä nimimerkki näytetään nimellä "Nimetön"
-      const nimimerkki = (tulos.nimimerkki || "").trim() || "Nimetön";
-
       // etsitään pelaaja listasta, tai lisätään uusi jos häntä ei vielä ole
-      let pelaaja = pelaajat.find(p => p.nimimerkki === nimimerkki);
+      let pelaaja = pelaajat.find(p => p.nimimerkki === tulos.nimimerkki);
 
       if (!pelaaja) {
-         pelaaja = { nimimerkki: nimimerkki, voitot: 0, haviot: 0, pelit: [] };
+         pelaaja = { nimimerkki: tulos.nimimerkki, voitot: 0, haviot: 0, pelit: [] };
          pelaajat.push(pelaaja);
       }
 
